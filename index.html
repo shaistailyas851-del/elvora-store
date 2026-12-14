@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELVORA | Premium Watches</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a0e;color:#eee;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;border-bottom:1px solid #444}
+.logo{font-family:Georgia,serif;font-size:38px;letter-spacing:7px;color:#ddd}
+header p{font-size:10px;letter-spacing:5px;color:#aaa}
+nav{display:flex;justify-content:center;gap:22px;padding:16px}
+nav a{color:#ddd;text-decoration:none}
+.hero{text-align:center;padding:60px 15px;background:linear-gradient(140deg,#252a32,#080a0e)}
+.hero h1{font-family:Georgia,serif;font-size:34px}
+.hero p{color:#bbb}
+.btn{display:inline-block;background:#d5d7dc;color:#111;padding:13px 25px;border:0;font-weight:bold;cursor:pointer}
+section{padding:28px 16px}
+h2{text-align:center;letter-spacing:3px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{background:#15181e;border:1px solid #343943;padding:10px}
+.product img{width:100%;height:150px;object-fit:cover}
+.product h3{font-size:14px}
+.price{color:#ddd;font-weight:bold}
+select{width:100%;padding:10px;margin:7px 0;background:#080a0e;color:white;border:1px solid #777}
+.add{width:100%;padding:11px;background:#ddd;color:#111;border:0;font-weight:bold}
+.details{font-size:12px;color:#aaa}
+.cart{background:#171b22;padding:18px;border:1px solid #555}
+footer{text-align:center;padding:25px;color:#999;border-top:1px solid #444}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ELVORA</div>
+<p>TIME REDEFINED</p>
+</header>
+<nav>
+<a href="#home">HOME</a>
+<a href="#shop">COLLECTION</a>
+<a href="#cart">CART</a>
+</nav>
+<div class="hero" id="home">
+<h1>TIMELESS ELEGANCE</h1>
+<p>Discover the art of premium timekeeping.</p>
+<a href="#shop" class="btn">EXPLORE COLLECTION</a>
+</div>
+<section id="shop">
+<h2>OUR COLLECTION</h2>
+<div class="products" id="products"></div>
+</section>
+<section id="cart">
+<h2>YOUR CART</h2>
+<div class="cart">
+<div id="cartItems">Your cart is empty.</div>
+<h3 id="total">Total: Rs. 0</h3>
+<button class="btn" onclick="orderWhatsApp()">ORDER ON WHATSAPP</button>
+</div>
+</section>
+<footer>
+ELVORA PREMIUM WATCHES<br>
+TIME REDEFINED<br>
+© 2026 ELVORA. All Rights Reserved.
+</footer>
+<script>
+const watches=[
+{name:"ELVORA Silver Classic",price:4999,extra:500,code:"E01",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{name:"ELVORA Black Edition",price:5999,extra:500,code:"E02",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600"},
+{name:"ELVORA Royal Steel",price:6999,extra:600,code:"E03",image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600"}
+];
+let cart=[];
+const money=n=>"Rs. "+n.toLocaleString("en-PK");
+function showProducts(){
+document.getElementById("products").innerHTML=watches.map((w,i)=>`
+<div class="product">
+<img src="${w.image}" alt="${w.name}">
+<h3>${w.name}</h3>
+<p class="details">Premium style | Model ${w.code}</p>
+<p class="price" id="price${i}">${money(w.price)}</p>
+<select id="box${i}" onchange="updatePrice(${i})">
+<option value="0">Without Box</option>
+<option value="1">With VIP Box (+${money(w.extra)})</option>
+</select>
+<button class="add" onclick="addCart(${i})">ADD TO CART</button>
+</div>`).join("");
+}
+function updatePrice(i){
+let w=watches[i];
+let extra=Number(document.getElementById("box"+i).value);
+document.getElementById("price"+i).textContent=money(w.price+extra*w.extra);
+}
+function addCart(i){
+let w=watches[i];
+let box=Number(document.getElementById("box"+i).value);
+cart.push({name:w.name,pack:box?"With VIP Box":"Without Box",price:w.price+box*w.extra});
+showCart();
+}
+function showCart(){
+let el=document.getElementById("cartItems");
+if(!cart.length){el.textContent="Your cart is empty.";document.getElementById("total").textContent="Total: Rs. 0";return;}
+el.innerHTML=cart.map((c,i)=>`<p>${c.name} – ${c.pack} – ${money(c.price)} <button onclick="removeItem(${i})">Remove</button></p>`).join("");
+document.getElementById("total").textContent="Total: "+money(cart.reduce((s,c)=>s+c.price,0));
+}
+function removeItem(i){cart.splice(i,1);showCart();}
+function orderWhatsApp(){
+if(!cart.length){alert("Please add a watch first.");return;}
+let msg="Hello ELVORA! I want to order:\n"+cart.map(c=>c.name+" | "+c.pack+" | "+money(c.price)).join("\n")+"\nTotal: "+money(cart.reduce((s,c)=>s+c.price,0));
+let phone="923000000000";
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+}
+showProducts();
+</script>
+</body>
+</html>
